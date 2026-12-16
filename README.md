@@ -10,15 +10,14 @@ script.js         nav, scroll-reveal, terminal typing effect, contact form
 chat-widget.js    the "Ask about Raman" chat panel — calls /api/chat
 api/chat.js       serverless function: calls Mistral, holds the API key
 api/_knowledge.js the plain-text resume/project info the chat answers from
-assets/           profile photo (+ a spare copy of the resume PDF, unused)
+assets/           profile photo + the resume PDF the "Resume ↗" button opens
 package.json      lets Vercel detect the Node version for the function
 .env.example      documents the one env var the function needs, no real key in it
 ```
 
-The "Resume ↗" button in the header links straight to your Google Drive file
-(view-only, opens in a new tab). If you'd rather host the PDF yourself, swap
-that `<a>` in `index.html`'s nav back to `assets/Raman_Mankar_Resume.pdf` and
-add the `download` attribute — the file's already sitting in `assets/`.
+The "Resume ↗" button in the header opens `assets/Raman_Mankar_Resume.pdf`
+(served by the site, opens in a new tab). To update it, replace that file with
+your new resume PDF (keep the same name) and push.
 
 ## Adding more projects later
 

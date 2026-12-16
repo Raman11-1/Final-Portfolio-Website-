@@ -29,18 +29,21 @@ packaging SkillOpt for testing, ran cost-per-run and accuracy analysis across
 multiple model configurations, and documented the full system architecture
 for team handoff.
 
-Python Developer — TCS (Jaguar Land Rover account), Project Kubricks,
-Feb 2024-Jun 2025
-Built Cloud Functions on GCP and triggers to initiate dataset changes as a
-web Python developer. Maintained technical documentation in Confluence and
-ran an Agile workflow on Jira.
-
-Python MongoDB Developer — TCS (Jaguar Land Rover account), Project
-Product 360, Aug 2023-Jan 2024
-Worked on a research project to increase data-flow efficiency between ODS
-and ODL middleware layers. Added MongoDB triggers to guarantee required
-changes propagated correctly. Sped up trigger execution with a
-"document-inside-document" technique, increasing data flow by 20%.
+Python Developer — GenAI & RAG, TCS (Jaguar Land Rover account), Project
+IR2D Copilot, Aug 2023-Jun 2025
+Built IR2D Copilot (Intelligent Requirement Discovery, Analysis and
+Documentation), a LangGraph multi-agent GenAI app for non-technical business
+users. Four chat agents, shown as cards on the website, run in sequence with
+a human review between each: a Requirement agent turns a client's business
+problem into a user requirement document, a Functional Spec agent turns that
+into a functional specification, a Code agent writes code snippets, and a
+Test Case agent writes test cases. Every agent is grounded by a RAG pipeline:
+document ingestion (PDF, Word, Excel), recursive chunking with source
+metadata, text-embedding-3-large embeddings, and hybrid retrieval (FAISS
+semantic search + BM25 keyword search) with reranking. Azure OpenAI GPT-4o
+generates the outputs with context construction and source citations to
+reduce hallucinations. Backend: Python FastAPI services; frontend: React
+chat-card UI; hosted on SAP BTP and secured with XSUAA OAuth 2.0.
 
 Full Stack Developer — DTree Labs LLP, RCC UPSC Portal, Jan-May 2023
 Built the portal with React.js, Next.js, and Mantine UI. Wrote Mantine UI
@@ -113,12 +116,14 @@ PROJECTS
    assistant grounded only in Raman's real resume and project content.
 
 SKILLS
-AI/ML & Generative AI: Agentic AI Systems, LLM Application Development,
-Generative AI, RAG and GraphRAG, Knowledge Graphs, Evaluation Loops.
+AI/ML & Generative AI: Agentic AI Systems, LangGraph, LangChain,
+Multi-Agent Systems, LLM Application Development, Generative AI, RAG and
+GraphRAG, Hybrid Search (FAISS + BM25), Azure OpenAI, Knowledge Graphs,
+Evaluation Loops.
 Frontend & Data: React.js, Next.js, Mantine UI, Bootstrap, Data Analysis,
 Data Visualization.
-Tools & Backend: Python, FastAPI, MongoDB, GCP, Git, Jira, Confluence,
-Agile.
+Tools & Backend: Python, FastAPI, MongoDB, SAP BTP, GCP, Git, Jira,
+Confluence, Agile.
 Working style: Technical documentation, communication, team collaboration.
 
 CONTACT
