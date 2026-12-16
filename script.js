@@ -48,7 +48,8 @@ const logLines = [
   { text: '[INFO] role: AI-Focused Python Developer', cls: 'info' },
   { text: '[INFO] loaded module: SkillOpt — self-optimizing log classifier', cls: 'info' },
   { text: '[METRIC] validation_accuracy: +18% on unseen firmware logs', cls: 'metric' },
-  { text: '[METRIC] pipeline_throughput: +20% via document-in-document trigger', cls: 'metric' },
+  { text: '[INFO] loaded module: IR2D Copilot — 4-agent LangGraph RAG pipeline', cls: 'info' },
+  { text: '[METRIC] retrieval: hybrid FAISS + BM25, cited GPT-4o answers', cls: 'metric' },
   { text: '[INFO] status: MTech CSE @ IIT Hyderabad, in progress', cls: 'info' },
   { text: '[READY] scroll to explore \u2192', cls: 'info' },
 ];
