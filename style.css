@@ -414,7 +414,9 @@ img { max-width: 100%; display: block; }
 .form-submit { margin-top: 22px; justify-content: center; }
 .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .form-note { font-family: var(--font-mono); font-size: 0.78rem; color: var(--teal); min-height: 1em; margin: 12px 0 0; }
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* display:none (Formspree's recommended setup): browsers don't autofill
+   undisplayed fields, so real visitors can't trip the spam trap by accident */
+.hp-field { display: none !important; }
 
 /* ============================================================
    Footer
