@@ -140,10 +140,17 @@ contactForm.addEventListener('submit', async (e) => {
   formNote.textContent = '';
 
   try {
+    // Browser autofill / extensions can fill the hidden _gotcha honeypot,
+    // which makes Formspree file real messages as spam. A visitor sending
+    // through this handler is a real browser session, so blank it here; bots
+    // that POST straight to the form action still trip the honeypot.
+    const formData = new FormData(contactForm);
+    formData.set('_gotcha', '');
+
     const response = await fetch(actionUrl, {
       method: 'POST',
       headers: { Accept: 'application/json' },
-      body: new FormData(contactForm),
+      body: formData,
     });
 
     if (response.ok) {
