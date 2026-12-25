@@ -1,13 +1,13 @@
 // POST /api/chat  { question: string, history?: [{role, content}, ...] }
 // -> { answer: string }
 //
-// Runs server-side on Vercel. The API key lives in the MISTRAL_API_KEY
-// environment variable (set in the Vercel dashboard — never in this file,
-// never committed to the repo) so it's never exposed to the browser.
+// Runs server-side (Render via server.js, or Vercel as a serverless
+// function). The API key lives in the GEMINI_API_KEY environment variable
+// (set in the host's dashboard — never in this file, never committed to the
+// repo) so it's never exposed to the browser.
 //
 // Request and response shapes are the OpenAI chat-completions ones, which
-// Mistral and Gemini both accept: swapping providers means changing
-// API_URL, MODEL, and the env var, nothing else.
+// Gemini accepts on its OpenAI-compatible endpoint.
 
 const KNOWLEDGE = require('./_knowledge');
 
@@ -27,18 +27,14 @@ ${KNOWLEDGE}`;
 const MAX_QUESTION_LENGTH = 500;
 const MAX_HISTORY_TURNS = 6;
 
-const API_URL = 'https://api.mistral.ai/v1/chat/completions';
+const API_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
 
-// This workspace's free tier only grants the ministral-* models. The
-// mistral-small/medium family answers 429 "rate_limited" and mistral-large
-// answers 403 "tier_not_allowed", so a 429 here may mean the model is out of
-// reach rather than that the site is busy — check Admin -> Limits before
-// assuming traffic is the problem.
-const MODEL = 'ministral-8b-2512';
+// Override with the GEMINI_MODEL env var if Google retires this model or you
+// want a different one — no code change needed.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
-// Allowed 3.13 requests/second, far more than this site needs, but a visitor
-// double-clicking send can still collide — wait out the window once before
-// surfacing an error.
+// A visitor double-clicking send can hit the free tier's per-minute limit —
+// wait out the window once before surfacing an error.
 const RETRY_DELAY_MS = 1200;
 
 function askModel(apiKey, messages) {
@@ -57,7 +53,7 @@ function askModel(apiKey, messages) {
   });
 }
 
-// ministral-8b emits markdown despite the plain-prose instruction above, and
+// Models emit markdown despite the plain-prose instruction above, and
 // the widget renders replies with textContent, so "**SkillOpt**" would reach
 // visitors with the asterisks intact. Strip the markers rather than trust the
 // model, and keep textContent — switching to innerHTML would invite XSS.
@@ -91,9 +87,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Question is too long' });
   }
 
-  const apiKey = process.env.MISTRAL_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    console.error('MISTRAL_API_KEY is not set in the environment');
+    console.error('GEMINI_API_KEY is not set in the environment');
     return res.status(500).json({ error: 'Chat is not configured yet' });
   }
 

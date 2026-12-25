@@ -8,10 +8,11 @@ index.html        all page content (sections are labelled with comments)
 style.css         design system + layout, including the chat widget
 script.js         nav, scroll-reveal, terminal typing effect, contact form
 chat-widget.js    the "Ask about Raman" chat panel — calls /api/chat
-api/chat.js       serverless function: calls Mistral, holds the API key
+api/chat.js       chat handler: calls Gemini, reads the API key from env
+server.js         Node server for Render: serves the site + routes /api/chat
 api/_knowledge.js the plain-text resume/project info the chat answers from
 assets/           profile photo + the resume PDF the "Resume ↗" button opens
-package.json      lets Vercel detect the Node version for the function
+package.json      Node version + `npm start` (runs server.js)
 .env.example      documents the one env var the function needs, no real key in it
 ```
 
@@ -39,8 +40,8 @@ chunk of spam bots for free.
 
 A visitor types a question in the widget → `chat-widget.js` sends it to
 `/api/chat` → that serverless function adds your resume/project info
-(`api/_knowledge.js`) as a system prompt, calls the Mistral API, and returns
-the answer. The Mistral API key never touches the browser — it only exists
+(`api/_knowledge.js`) as a system prompt, calls the Gemini API, and returns
+the answer. The Gemini API key never touches the browser — it only exists
 as a server-side environment variable.
 
 The whole knowledge base is one plain-text file (`api/_knowledge.js`), not a
@@ -50,7 +51,20 @@ gets missed by imperfect retrieval. **Whenever you update your resume or add
 a project, update that file too** — it's a separate copy of the content, not
 auto-synced with the rest of the site.
 
-## Deploying — Vercel (needed for the chat function)
+## Deploying — Render
+
+`server.js` serves the static site and the `/api/chat` route from one
+process, with no dependencies.
+
+1. Render → **New → Web Service** → connect this repo. (A Render *Static
+   Site* can't run the chat function.)
+2. Runtime: Node. Build Command: `npm install`. Start Command: `npm start`.
+3. **Environment** → add `GEMINI_API_KEY` (from
+   https://aistudio.google.com/apikey). Optional: `GEMINI_MODEL` (default
+   `gemini-2.5-flash`).
+4. Save. Render redeploys, and the chat works on the `onrender.com` URL.
+
+## Deploying — Vercel (alternative)
 
 GitHub Pages can't run the serverless function, so this needs a host that
 does. Vercel's free tier covers both the static site and the function in one
@@ -61,8 +75,8 @@ place:
    build settings as default (no framework, static + `/api` is
    auto-detected) → **Deploy**.
 3. Once deployed: **Project → Settings → Environment Variables** → add one:
-   - Key: `MISTRAL_API_KEY`
-   - Value: your Mistral API key
+   - Key: `GEMINI_API_KEY`
+   - Value: your Gemini API key
    - Environment: Production (and Preview, if you want it working on preview
      deploys too)
 4. **Deployments → (latest) → ⋯ → Redeploy** so the function picks up the
@@ -79,14 +93,14 @@ of erroring.
 
 ## Security notes
 
-- The Mistral key lives only in Vercel's environment variables — never in
+- The Gemini key lives only in Vercel's environment variables — never in
   the repo, never in `chat-widget.js` or any file that ships to the browser.
 - `.gitignore` already excludes `.env`/`.env.local` in case you test locally
   with `vercel dev`.
 - The function validates and length-limits input, trims chat history to the
   last few turns, and the system prompt instructs the model to only answer
   from the provided resume content and to decline unrelated requests.
-- Vercel's free tier and Mistral's own rate limits provide basic abuse
+- Vercel's free tier and Gemini's own rate limits provide basic abuse
   protection for a low-traffic portfolio site; there's no additional
   rate-limiting built in beyond that.
 
