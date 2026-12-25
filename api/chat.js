@@ -31,7 +31,7 @@ const API_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/co
 
 // Override with the GEMINI_MODEL env var if Google retires this model or you
 // want a different one — no code change needed.
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 // A visitor double-clicking send can hit the free tier's per-minute limit —
 // wait out the window once before surfacing an error.

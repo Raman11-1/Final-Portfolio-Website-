@@ -61,7 +61,7 @@ process, with no dependencies.
 2. Runtime: Node. Build Command: `npm install`. Start Command: `npm start`.
 3. **Environment** → add `GEMINI_API_KEY` (from
    https://aistudio.google.com/apikey). Optional: `GEMINI_MODEL` (default
-   `gemini-2.5-flash`).
+   `gemini-3.5-flash-lite`).
 4. Save. Render redeploys, and the chat works on the `onrender.com` URL.
 
 ## Deploying — Vercel (alternative)
